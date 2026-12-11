@@ -13,7 +13,7 @@ const verifyUserInput = {
   },
   quantiy: (input) => {
     const inputCode = Number(input);
-    if (input=== "") {
+    if (input === "") {
       return false;
     } else if (typeof inputCode !== "number") {
       return false;
@@ -24,14 +24,13 @@ const verifyUserInput = {
     }
   },
 
-  out : (input)=>{
-    if(input.trim().toLowerCase() === "keluar"){
+  out: (input) => {
+    if (input.trim().toLowerCase() === "keluar") {
       return false;
-    }else{
+    } else {
       return true;
     }
-  }
-  
+  },
 };
 
 export default verifyUserInput;

@@ -1,5 +1,5 @@
-import  {addHistory}  from "./history.js";
-import  {menuSelection}  from "./main.js";
+import { addHistory } from "./history.js";
+import { menuSelection } from "./main.js";
 import verifyUserInput from "../utils/verification.js";
 
 export default async function cart(cartItems, prompt) {
