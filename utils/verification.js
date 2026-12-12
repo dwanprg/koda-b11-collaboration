@@ -1,11 +1,20 @@
 const verifyUserInput = {
+  menuOption: (input, min, max) => {
+    const trimmed = String(input).trim();
+    if (trimmed === "") {
+      return false;
+    }
+    const num = Number(trimmed);
+    if (Number.isNaN(num) || !Number.isInteger(num) || num < min || num > max) {
+      return false;
+    }
+    return num;
+  },
   menuItem: (input, menuLimit) => {
-    const inputCode = Number(input);
+    const inputCode = input;
     if (inputCode === "") {
       return false;
-    } else if (inputCode === "") {
-      return false;
-    } else if (inputCode <= 0 || inputCode > menuLimit) {
+    } else if (Number(inputCode) <= 0 || Number(inputCode) > menuLimit) {
       return false;
     } else {
       return inputCode;

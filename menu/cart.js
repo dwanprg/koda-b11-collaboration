@@ -1,6 +1,8 @@
 import { addHistory } from "./history.js";
-import { menuSelection } from "./main.js";
+import { categories } from "./main.js";
+import { menuCategories } from "../data/items.js";
 import verifyUserInput from "../utils/verification.js";
+import { ask } from "../index.js";
 
 export default async function cart(cartItems, prompt) {
   console.log("\n─────────── CART ───────────");
@@ -20,11 +22,11 @@ export default async function cart(cartItems, prompt) {
     if (selection === 1) {
       return;
     } else if (selection === 2) {
-      await menuSelection(prompt);
+      await categories(menuCategories, prompt, ask);
       return;
     } else {
       console.log("No option. Enter a valid choice!");
-      await cart(prompt);
+      await cart(cartItems, prompt);
       return;
     }
   }
@@ -37,10 +39,10 @@ export default async function cart(cartItems, prompt) {
     console.log("----------------------");
   });
 
-  await afterCart(prompt);
+  await afterCart(cartItems, prompt);
 }
 
-async function afterCart(prompt) {
+async function afterCart(cartItems, prompt) {
   console.log(" ┌──────────────────────┐");
   console.log(" │         MENU         │");
   console.log(" ├──────────────────────┤");
@@ -55,24 +57,24 @@ async function afterCart(prompt) {
   if (choice === 1) {
     return;
   } else if (choice === 2) {
-    await mainMenu(prompt);
+    await categories(menuCategories, prompt, ask);
     return;
   } else if (choice === 3) {
-    await checkOut(prompt);
-    await cart(prompt);
+    await checkOut(cartItems, prompt);
+    await categories(menuCategories, prompt);
     return;
   } else {
     console.log("Pilihan tidak ada. Masukkan pilihan yg sesuai!");
-    await afterCart(prompt);
+    await afterCart(cartItems, prompt);
     return;
   }
 }
 
 function formatRupiah(num) {
-  return "Rp. " + num.toLocaleString("id-ID");
+  return `Rp. ${num.toLocaleString("id-ID")}`;
 }
 
-async function checkOut(prompt) {
+async function checkOut(cartItems, prompt) {
   console.log("\n───────── CHECKOUT ─────────");
 
   const rateTax = 0.1;
@@ -97,9 +99,9 @@ async function checkOut(prompt) {
   const confirm = (await prompt("Konfirmasi pembayaran? (y/n): "))
     .trim()
     .toLowerCase();
-  if (!verifyUserInput.yesNo(confirm)) {
+  if (!confirm) {
     console.log("\nPilihan tidak valid. Ketik 'y' atau 'n'.\n");
-    await checkOut(prompt);
+    await checkOut(cartItems, prompt);
     return;
   }
 
@@ -109,15 +111,15 @@ async function checkOut(prompt) {
   }
 
   let nameCst = "";
-  while (!verifyUserInput.nonEmptyText(nameCst)) {
+  while (!nameCst) {
     nameCst = (await prompt("Masukkan nama customer: ")).trim();
-    if (!verifyUserInput.nonEmptyText(nameCst)) {
+    if (nameCst === null) {
       console.log("\nNama customer tidak boleh kosong!");
     }
   }
 
   const payInput = await prompt("Masukkan uang pembayaran: ");
-  const pay = verifyUserInput.payment(payInput, grandTotal);
+  const pay = payInput != grandTotal;
 
   if (pay === false) {
     console.log("\nUang tidak cukup atau input tidak valid!\n");
@@ -128,7 +130,7 @@ async function checkOut(prompt) {
   const change = pay - grandTotal;
   const trx = {
     orderNo: Math.floor(100 + Math.random() * 900),
-    code: "MCD-" + Date.now().toString().slice(-6),
+    code: `MCD-${Date.now().toString().slice(-6)}`,
     time: new Date().toLocaleString("id-ID"),
     customer: nameCst,
     items: cartItems.map(({ menu, jumlah }) => ({
@@ -137,10 +139,10 @@ async function checkOut(prompt) {
       amount: jumlah,
     })),
     subtotal: subTotalOrder,
-    tax: tax,
+    tax,
     total: grandTotal,
-    pay: pay,
-    change: change,
+    pay,
+    change,
   };
 
   showReceipt(trx);
