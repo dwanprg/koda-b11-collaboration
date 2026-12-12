@@ -5,12 +5,7 @@ import { menuCategories } from "../data/items.js";
 const addToCart = (obj, quantity) => {
   const exist = cartItems.find((item) => item.name === obj.name);
   if (exist) {
-<<<<<<< HEAD
-    exist.menu.jumlah += quantity;
-    exist.subtotal += quantity * exist.menu.price;
-=======
     exist.quantity += quantity;
->>>>>>> 73404cc847121e81d3d195713f9b27408ed89ecc
   } else {
     const newObj = {};
     newObj.menu = obj;
@@ -23,18 +18,11 @@ const addToCart = (obj, quantity) => {
 const showMenu = (data) => {
   const [categoryMenu] = Object.keys(data);
   const [items] = Object.values(data);
-<<<<<<< HEAD
-
-  console.log(`=============== ${categoryName} ===============\n`);
-  items.forEach((item, index) => {
-    console.log(`${index + 1}. ${item.name} : ${item.price}`);
-=======
   console.log(`===============   ${categoryMenu}  ===============\n`);
   items.forEach((item, index) => {
     console.log(
       `${index}.   ${item.name}  : Rp.${item.price.toLocaleString("id-ID")}`,
     );
->>>>>>> 73404cc847121e81d3d195713f9b27408ed89ecc
   });
   console.log("\n=============================================");
   console.log("Ketik 'keluar' untuk kembali ke main menu\n");
@@ -49,18 +37,10 @@ const menuSelection = async (data, userAnswer) => {
     showMenu(data);
     const [item] = Object.values(data);
     const answer = await userAnswer("Pilih menu pilihan anda : ");
-<<<<<<< HEAD
-    if (answer == "keluar") {
-      show = false;
-    } else {
-      const itemSelect =
-        item[verifyUserInput.menuItem(answer, data.length) - 1];
-=======
     if (answer === "keluar") {
       show = false;
     } else {
       const itemSelect = item[verifyUserInput.menuItem(answer, data.length)];
->>>>>>> 73404cc847121e81d3d195713f9b27408ed89ecc
       if (itemSelect) {
         const quan = await verifyUserInput.quantiy(userAnswer);
         if (quan) {
@@ -85,27 +65,6 @@ const menuSelection = async (data, userAnswer) => {
   }
 };
 
-<<<<<<< HEAD
-const categories = async (menuCategories, prompt, ask) => {
-  let loopCat = true;
-  do {
-    console.log("\n=== KATEGORI MENU ===");
-    menuCategories.forEach((catObj, index) => {
-      const catName = Object.keys(catObj)[0];
-      console.log(`${index + 1}. ${separateWords(catName)}`);
-    });
-
-    const catChoice = Number(await prompt("Pilih kategori (nomor): "));
-    const selectedCatObj = menuCategories[catChoice - 1];
-
-    if (selectedCatObj) {
-      loopCat = false;
-      await menuSelection(selectedCatObj, ask);
-    } else {
-      console.log("Kategori tidak tersedia!");
-    }
-  } while (loopCat == true);
-=======
 const categories = async (data, userAnswer) => {
   let show = true;
 
@@ -154,7 +113,6 @@ const categories = async (data, userAnswer) => {
         break;
     }
   }
->>>>>>> 73404cc847121e81d3d195713f9b27408ed89ecc
 };
 
 export { menuSelection, categories };
