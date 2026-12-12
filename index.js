@@ -2,7 +2,7 @@ import readline from "node:readline/promises";
 import verifyUserInput from "./utils/verification.js";
 import displayHistory from "./menu/history.js";
 import cart from "./menu/cart.js";
-import { menuCategories} from "./data/items.js";
+import { menuCategories } from "./data/items.js";
 import exitMenu from "./utils/exit.js";
 import { categories } from "./menu/main.js";
 
@@ -47,7 +47,7 @@ do {
       await categories(menuCategories, prompt, ask);
       break;
     case 2:
-      await cart(cartItems, prompt, ask);
+      await cart(prompt);
       break;
     case 3:
       displayHistory();
