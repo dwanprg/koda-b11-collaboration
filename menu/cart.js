@@ -1,10 +1,8 @@
 import { addHistory } from "./history.js";
-import { categories } from "./main.js";
-import { menuCategories } from "../data/items.js";
+import { menuSelection } from "./main.js";
 import verifyUserInput from "../utils/verification.js";
-import { ask } from "../index.js";
 
-export default async function cart(cartItems, prompt) {
+export default async function cart(prompt) {
   console.log("\n─────────── CART ───────────");
 
   if (cartItems.length === 0) {
@@ -22,7 +20,7 @@ export default async function cart(cartItems, prompt) {
     if (selection === 1) {
       return;
     } else if (selection === 2) {
-      await categories(menuCategories, prompt, ask);
+      await menuSelection(prompt);
       return;
     } else {
       console.log("No option. Enter a valid choice!");
@@ -39,7 +37,7 @@ export default async function cart(cartItems, prompt) {
     console.log("----------------------");
   });
 
-  await afterCart(cartItems, prompt);
+  await afterCart(prompt);
 }
 
 async function afterCart(cartItems, prompt) {
@@ -57,7 +55,7 @@ async function afterCart(cartItems, prompt) {
   if (choice === 1) {
     return;
   } else if (choice === 2) {
-    await categories(menuCategories, prompt, ask);
+    await mainMenu(prompt);
     return;
   } else if (choice === 3) {
     await checkOut(cartItems, prompt);
